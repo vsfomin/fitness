@@ -11,6 +11,7 @@
       "d2_pull",
       "d2_incl",
       "d2_ohc",
+      "d2_abs",
       "d2_ic",
       "d2_rf",
       "d2_db"
@@ -35,6 +36,7 @@
       "d5_cl",
       "d5_mach",
       "d5_te",
+      "d5_abs",
       "d5_dm",
       "d5_sc",
       "d4_fr",
