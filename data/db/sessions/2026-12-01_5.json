@@ -5,47 +5,52 @@
   "sets": {
     "d5_pull_h": [
       {
-        "w": null,
-        "r": null,
+        "w": 10,
+        "r": 7,
         "e": "ok"
       },
       {
-        "w": null,
-        "r": null,
+        "w": 10,
+        "r": 7,
         "e": "ok"
       },
       {
-        "w": null,
-        "r": null,
+        "w": 10,
+        "r": 7,
         "e": "ok"
       }
     ],
     "d5_cl": [
       {
-        "w": null,
-        "r": null,
+        "w": 18,
+        "r": 15,
         "e": "ok"
       },
       {
-        "w": null,
-        "r": null,
+        "w": 18,
+        "r": 14,
         "e": "ok"
       },
       {
-        "w": null,
-        "r": null,
+        "w": 18,
+        "r": 14,
         "e": "ok"
       }
     ],
     "d5_mach": [
       {
-        "w": null,
-        "r": null,
+        "w": 65,
+        "r": 11,
         "e": "ok"
       },
       {
-        "w": null,
-        "r": null,
+        "w": 65,
+        "r": 11,
+        "e": "ok"
+      },
+      {
+        "w": 65,
+        "r": 11,
         "e": "ok"
       }
     ]
