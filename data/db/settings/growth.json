@@ -6,7 +6,7 @@
   },
   "dismiss": {
     "bi": 4,
-    "calf": 1,
+    "calf": 7,
     "chest": 4,
     "hams": 7,
     "mdelt": 6,
@@ -26,5 +26,7 @@
       ]
     }
   },
-  "scale": {}
+  "scale": {
+    "g:calf@7": 0.8
+  }
 }
