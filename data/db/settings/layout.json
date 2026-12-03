@@ -56,7 +56,8 @@
     "d5_cl": 2.3,
     "d5_dm": 2,
     "d5_rf": 2,
-    "d5_sc": 2
+    "d5_sc": 2,
+    "d2_ic": 2
   },
   "links": {
     "d1_calf": true,
