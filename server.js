@@ -3,6 +3,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const fs = require('node:fs/promises');
 const zlib = require('node:zlib');
+const {spawn} = require('node:child_process');
 
 const PORT = Number(process.env.PORT || 8080);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
@@ -78,6 +79,18 @@ function mutate(operation) {
   return result;
 }
 
+// backup to GitHub shortly after the last save: a whole workout's entries go out as one push
+let backupTimer = null;
+function scheduleBackup(){
+  if (!process.env.BACKUP_SCRIPT) return;
+  clearTimeout(backupTimer);
+  backupTimer = setTimeout(() => {
+    const child = spawn('sh', [process.env.BACKUP_SCRIPT], {detached: true, stdio: 'ignore'});
+    child.unref();
+  }, 20000);
+  backupTimer.unref();
+}
+
 async function serveAsset(request, response, id) {
   if (!validId(id)) return json(response, 404, {error: 'Not found'});
   try {
@@ -129,6 +142,7 @@ const server = http.createServer(async (request, response) => {
           await fs.rename(temporary, filename);
         });
         broadcast();
+        scheduleBackup();
         return json(response, 200, {ok: true});
       }
       if (request.method === 'DELETE') {
@@ -136,6 +150,7 @@ const server = http.createServer(async (request, response) => {
           try { await fs.unlink(filename); } catch (error) { if (error.code !== 'ENOENT') throw error; }
         });
         broadcast();
+        scheduleBackup();
         response.writeHead(204, {'Cache-Control': 'no-store'});
         return response.end();
       }
@@ -148,6 +163,7 @@ const server = http.createServer(async (request, response) => {
       const id = crypto.randomUUID();
       await fs.mkdir(ASSETS_DIR, {recursive: true});
       await fs.writeFile(path.join(ASSETS_DIR, id), body, {flag: 'wx'});
+      scheduleBackup();
       return json(response, 201, {id});
     }
 
