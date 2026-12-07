@@ -1,4 +1,6 @@
 # Облачный деплой (Timeweb App Platform): образ со снимком данных, порт 8080 наружу.
+# Bind-монтирование запрещено платформой — именованный volume app_data переживает редеплои;
+# при первом (пустом) старте entrypoint.sh разворачивает в него снимок data/db из образа.
 # Локально на ноутбуке по-прежнему используется compose.yml (127.0.0.1:18080 + cloudflared).
 services:
   app:
@@ -8,5 +10,8 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./data:/data
+      - app_data:/data
     restart: unless-stopped
+
+volumes:
+  app_data:
