@@ -1,4 +1,6 @@
-data
+# data/db нужна в контексте для Dockerfile.cloud (облачное самовосстановление);
+# публичный образ fomik2/fitness собирается из Dockerfile, который data не копирует
+data/assets
 .git
 .DS_Store
 tools/g.js

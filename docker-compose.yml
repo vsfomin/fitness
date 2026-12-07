@@ -1,9 +1,12 @@
-# Облачный деплой (Timeweb App Platform и подобные): без туннеля, порт 8080 наружу.
+# Облачный деплой (Timeweb App Platform): образ со снимком данных, порт 8080 наружу.
 # Локально на ноутбуке по-прежнему используется compose.yml (127.0.0.1:18080 + cloudflared).
-# volumes здесь нельзя: Timeweb App Platform запрещает эту директиву, деплой падает.
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.cloud
     ports:
       - "8080:8080"
+    volumes:
+      - ./data:/data
     restart: unless-stopped
