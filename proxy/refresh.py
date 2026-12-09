@@ -11,8 +11,8 @@ sys.path.insert(0, HERE)
 import mtproxy_check2 as m2
 import mtproxy_check4 as m4
 
-OUT_HTML = os.environ.get("OUT_HTML", os.path.expanduser("~/mtproxy_links.html"))
-OUT_TXT = os.environ.get("OUT_TXT", os.path.expanduser("~/mtproxy_working.txt"))
+OUT_HTML = os.path.expanduser("~/mtproxy_links.html")
+OUT_TXT = os.path.expanduser("~/mtproxy_working.txt")
 STATE = os.path.join(HERE, "state.json")
 
 SOURCES = [
@@ -135,6 +135,18 @@ def main():
                "strict_alive": len(alive), "auth_ok": len(good)},
               open(STATE, "w"))
     print("done:", OUT_HTML, flush=True)
+
+    # заливаем проверенную страницу в облако (если настроено)
+    up_url, up_tok = os.environ.get("UPLOAD_URL"), os.environ.get("UPLOAD_TOKEN")
+    if up_url and up_tok:
+        try:
+            req = urllib.request.Request(
+                up_url, data=open(OUT_HTML, "rb").read(), method="PUT",
+                headers={"Content-Type": "text/html; charset=utf-8", "X-Upload-Token": up_tok})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print("uploaded:", r.status, flush=True)
+        except Exception as e:
+            print(f"upload failed: {e}", flush=True)
 
 if __name__ == "__main__":
     main()
