@@ -9,7 +9,7 @@ RUN apk add --no-cache git
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080 DATA_DIR=/data BACKUP_SCRIPT=/app/backup.sh
 
-COPY server.js web-adapter.js gym.html entrypoint.sh ./
+COPY server.js web-adapter.js gym.html mtproxy_links.html entrypoint.sh ./
 COPY tools/server_backup.sh /app/backup.sh
 COPY data/db /seed/db
 RUN mkdir -p /data /backup && chown -R node:node /data /app /seed /backup

@@ -3,7 +3,7 @@ FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080 DATA_DIR=/data
 
-COPY server.js web-adapter.js gym.html ./
+COPY server.js web-adapter.js gym.html mtproxy_links.html ./
 RUN mkdir -p /data && chown -R node:node /data /app
 
 USER node

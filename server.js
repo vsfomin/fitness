@@ -106,6 +106,7 @@ async function serveAsset(request, response, id) {
 const files = {
   '/': ['gym.html', 'text/html; charset=utf-8'],
   '/gym.html': ['gym.html', 'text/html; charset=utf-8'],
+  '/proxyes': ['mtproxy_links.html', 'text/html; charset=utf-8'],
   '/web-adapter.js': ['web-adapter.js', 'text/javascript; charset=utf-8'],
 };
 
