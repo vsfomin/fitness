@@ -117,6 +117,22 @@ const server = http.createServer(async (request, response) => {
 
     if (pathname === '/healthz') return json(response, 200, {ok: true});
 
+    if (pathname === '/api/proxypage' && request.method === 'PUT') {
+      // домашняя машина присылает проверенную страницу прокси; облачная генерация ей не доверяет
+      if (!process.env.PROXY_UPLOAD_TOKEN || request.headers['x-upload-token'] !== process.env.PROXY_UPLOAD_TOKEN)
+        return json(response, 403, {error: 'Forbidden'});
+      const body = await readBody(request, 2 * 1024 * 1024);
+      const text = body.toString('utf8');
+      if (!text.includes('<html')) return json(response, 400, {error: 'HTML expected'});
+      await mutate(async () => {
+        const temporary = path.join(DATA_DIR, '.mtproxy_links.' + crypto.randomUUID() + '.tmp');
+        await fs.writeFile(temporary, text);
+        await fs.rename(temporary, path.join(DATA_DIR, 'mtproxy_links.html'));
+      });
+      broadcast();
+      return json(response, 200, {ok: true});
+    }
+
     if (pathname === '/api/events') {
       response.writeHead(200, {'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'Connection': 'keep-alive', 'X-Accel-Buffering': 'no'});
       response.write(': connected\n\n');

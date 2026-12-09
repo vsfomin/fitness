@@ -9,6 +9,10 @@ services:
       dockerfile: Dockerfile.cloud
     ports:
       - "8080:8080"
+    environment:
+      # проверка прокси из дата-центра бессмысленна (РКН не блокирует их там):
+      # страницу генерирует домашняя машина и заливает через PUT /api/proxypage
+      - PROXY_REFRESH=0
     volumes:
       - app_data:/data
     restart: unless-stopped
