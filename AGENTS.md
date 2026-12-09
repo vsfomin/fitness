@@ -10,7 +10,6 @@
 - Постоянный публичный адрес: `https://rosy-river-0106.a.tuna.free`; фоновая служба Tuna управляется `tuna service ... --name=fitness` и не требует открытого терминала.
 - Облачная копия (основная): Timeweb App Platform, `https://vsfomin-fitness-f47e.twc1.net`. Деплой — по `docker-compose.yml` (порт 8080), образ `Dockerfile.cloud` несёт снимок `data/db` и сам восстанавливает данные при пересоздании контейнера (entrypoint.sh). Контейнеры платформы эфемерны: volume не сохраняется.
 - Бэкап облачных данных: GitHub Actions `.github/workflows/backup.yml` скачивает `/api/state` и коммитит в `data/db` каждые 6 часов (и вручную через workflow_dispatch). Без этого шага любой редеплой откатывает данные на момент последнего коммита.
-- Страница MTProxy-прокси — `/proxyes`. В облачном образе фоновой цикл (`proxy/refresh.py` каждые 30 мин, лог `/data/proxy_refresh.log`) собирает прокси из источников, жёстко проверяет (fake-TLS → auth key → ping/pong ×3, см. `proxy/mtproxy_check2/3/4.py`) и пишет свежий HTML в `/data/mtproxy_links.html`; сервер отдаёт его вместо встроенной копии. Отключить: env `PROXY_REFRESH=0`, интервал: `PROXY_REFRESH_SEC`. Публичный образ Docker Hub страницу не включаем — ссылки не для публичного registry.
 - Основной исходник: `gym.html`; не переписывай приложение на другой фреймворк без запроса.
 - Автономное хранилище: `server.js` + `web-adapter.js`. Сохрани совместимость существующего формата документов.
 
