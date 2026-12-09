@@ -182,7 +182,12 @@ const server = http.createServer(async (request, response) => {
 
     const file = files[pathname];
     if (file && (request.method === 'GET' || request.method === 'HEAD')) {
-      const body = await fs.readFile(path.join(__dirname, file[0]));
+      // /proxyes: fresh copy generated inside the container wins over the bundled one
+      let body;
+      if (pathname === '/proxyes') {
+        body = await fs.readFile(path.join(DATA_DIR, 'mtproxy_links.html')).catch(() => null);
+      }
+      if (!body) body = await fs.readFile(path.join(__dirname, file[0]));
       const compressed = compressedBody(request, body);
       response.writeHead(200, {
         'Content-Type': file[1],

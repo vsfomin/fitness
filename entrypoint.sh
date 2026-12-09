@@ -13,4 +13,13 @@ if [ -n "${GITHUB_TOKEN:-}" ] && [ ! -d /backup/.git ]; then
   git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/vsfomin/fitness.git" /backup \
     || echo "backup clone failed — backups disabled until next restart"
 fi
+# фоновое обновление MTProxy-страницы каждые 30 минут
+if [ "${PROXY_REFRESH:-1}" != "0" ]; then
+  (
+    while :; do
+      /opt/venv/bin/python /app/proxy/refresh.py >> /data/proxy_refresh.log 2>&1
+      sleep "${PROXY_REFRESH_SEC:-1800}"
+    done
+  ) &
+fi
 exec node server.js

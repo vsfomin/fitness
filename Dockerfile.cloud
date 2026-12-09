@@ -4,15 +4,18 @@
 # В Docker Hub не публиковать — только сборка платформой из приватного репозитория.
 FROM node:26-alpine
 
-RUN apk add --no-cache git
+RUN apk add --no-cache git python3 py3-pip \
+  && python3 -m venv /opt/venv \
+  && /opt/venv/bin/pip install --no-cache-dir pycryptodome rsa pyasn1
 
 WORKDIR /app
-ENV NODE_ENV=production PORT=8080 DATA_DIR=/data BACKUP_SCRIPT=/app/backup.sh
+ENV NODE_ENV=production PORT=8080 DATA_DIR=/data BACKUP_SCRIPT=/app/backup.sh OUT_HTML=/data/mtproxy_links.html
 
 COPY server.js web-adapter.js gym.html mtproxy_links.html entrypoint.sh ./
 COPY tools/server_backup.sh /app/backup.sh
+COPY proxy/*.py /app/proxy/
 COPY data/db /seed/db
-RUN mkdir -p /data /backup && chown -R node:node /data /app /seed /backup
+RUN mkdir -p /data /backup && chown -R node:node /data /app /seed /backup /opt/venv
 
 USER node
 EXPOSE 8080
