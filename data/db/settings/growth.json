@@ -2,7 +2,8 @@
   "values": {
     "chest": 24,
     "quad": 5,
-    "rdelt": 1
+    "rdelt": 1,
+    "tri": 30
   },
   "dismiss": {
     "bi": 4,
