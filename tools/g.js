@@ -465,6 +465,7 @@ function autoCycle(date, day){
 /* ---------- render ---------- */
 /* ---------- calendar ---------- */
 const DAY_SHORT = {'1':'Ноги П', '2':'Грудь', '3':'Ноги З', '4':'Спина', '5':'Плечи'};
+const dayTabShort = k => { const t = TABS.find(t => t.key === k); return t ? t.short : (DAY_SHORT[k] || k); }; // день, убранный из программы, в календаре подписываем коротким именем
 const DAY_COLOR = {'1':'var(--s1)', '2':'var(--s2)', '3':'var(--s3)', '4':'var(--s4)', '5':'var(--s5)'};
 const WD = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
 const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -497,11 +498,11 @@ function renderCal(){
   for (let d = 1; d <= nDays; d++){
     const ds = `${y}-${pad(m)}-${pad(d)}`, ws = W[ds] || [];
     const cls = 'calday' + (ds === today ? ' today' : '') + (ds === state.date ? ' sel' : '');
-    const lab = ws.length ? ': ' + ws.map(x => `день ${x.day}, ${TABS.find(t => t.key === x.day).short}`).join('; ') : '';
+    const lab = ws.length ? ': ' + ws.map(x => `день ${x.day}, ${dayTabShort(x.day)}`).join('; ') : '';
     cells += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${d} ${MONTHS[m - 1].toLowerCase()}${lab}">${d}${ws.map(x => `<span class="wk" style="--c:${DAY_COLOR[x.day]}" data-day="${x.day}">${DAY_SHORT[x.day]}</span>`).join('')}</button>`;
   }
   const inMonth = Object.keys(W).filter(k => k.startsWith(ym)).sort().reverse();
-  const list = inMonth.flatMap(k => W[k].map(x => `<button type="button" data-d="${k}" data-day="${x.day}"><i style="--c:${DAY_COLOR[x.day]}"></i><span>${dm(k)} ${WD[(parseYmd(k).getDay() + 6) % 7]} · День ${x.day}. ${TABS.find(t => t.key === x.day).short}</span><small>${nExOf(x)} упр.${x.cycle ? ' · МЦ ' + x.cycle : ''}</small></button>`)).join('');
+  const list = inMonth.flatMap(k => W[k].map(x => `<button type="button" data-d="${k}" data-day="${x.day}"><i style="--c:${DAY_COLOR[x.day]}"></i><span>${dm(k)} ${WD[(parseYmd(k).getDay() + 6) % 7]} · День ${x.day}. ${dayTabShort(x.day)}</span><small>${nExOf(x)} упр.${x.cycle ? ' · МЦ ' + x.cycle : ''}</small></button>`)).join('');
   box.innerHTML = `<div class="calnav"><button type="button" class="btn small" data-mv="-1" aria-label="Предыдущий месяц">‹</button><b>${MONTHS[m - 1]} ${y}</b><button type="button" class="btn small" data-mv="1" aria-label="Следующий месяц">›</button><button type="button" class="btn small" data-today>Сегодня</button></div>
     <div class="calgrid">${cells}</div>
     <div class="calkeys">${TABS.map(t => `<span style="--c:${DAY_COLOR[t.key]}">${t.key} · ${t.short}</span>`).join('')}</div>
