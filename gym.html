@@ -587,7 +587,7 @@ function layout(){
 const DEFAULT_LINKS = {d2_pull: true, d5_pull: true};
 const links = () => (typeof state !== 'undefined' && state.links) ? state.links : DEFAULT_LINKS;
 const linkKey = list => list.map(sl => sl + (links()[sl] ? '+' : '')).join(',');
-const layoutChanged = key => linkKey(layout()[key]) !== DEFAULT_LAYOUT[key].map(sl => sl + (DEFAULT_LINKS[sl] ? '+' : '')).join(',');
+const layoutChanged = key => linkKey(layout()[key] || []) !== (DEFAULT_LAYOUT[key] || []).map(sl => sl + (DEFAULT_LINKS[sl] ? '+' : '')).join(',');
 function dayOf(slotOrBase){ const sl = /^d1_(hack|pend)$/.test(slotOrBase) ? MAIN_SLOT : slotOrBase; const L = layout(); for (const t of TABS) if (L[t.key].includes(sl)) return t.key; const x = typeof state !== 'undefined' && state.extra && state.extra[sl]; return DEFAULT_DAY_OF[sl] || (x && x.day) || '1'; } // a removed added exercise keeps its last day for its history
 function getDay(key, v, date){
   const d = defaultDay(key, v), list = layout()[key] || []; // || []: убранный из программы день — для показа его прошлых тренировок
