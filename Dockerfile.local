@@ -1,0 +1,2 @@
+FROM fitness-app:latest
+COPY gym.html /app/gym.html
