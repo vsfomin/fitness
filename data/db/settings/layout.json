@@ -2,8 +2,7 @@
   "days": {
     "1": [
       "d1_curl",
-      "d1_main",
-      "d1_lp",
+      "d1_lp1",
       "d1_calf",
       "umv2datqqi"
     ],
@@ -35,7 +34,7 @@
       "d5_pull",
       "d5_cl",
       "d5_mach",
-      "d5_te",
+      "d5_te1",
       "d5_abs",
       "d5_dm",
       "d5_sc",
