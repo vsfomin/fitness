@@ -146,10 +146,10 @@ function alt(v, ex, H, L, wH){
 const TABS = [
   {key:'1', short:'Ноги: перед'},
   {key:'2', short:'Грудь, бицепс'},
-  {key:'3', short:'Ноги: зад'},
   {key:'4', short:'Спина, трицепс'},
   {key:'5', short:'Плечи, руки'},
 ];
+// день 3 (ноги: зад) убран из программы 23.12; defaultDay('3') оставлен для показа прошлых тренировок
 function defaultDay(key, v){
   // isolation does not alternate (from 2026-10-21); every multi-joint lift does: силовая 6–8 / многоповторная
   if (key === '1'){
@@ -228,6 +228,11 @@ const RETIRED = {
   d1_lp: {id:'d1_lp_l', name:'Жим ногами (платформа)', sets:S(3,12,15,null,'1'), note:'Убрано 23.12 — вместо маятника и этого жима теперь жим одной ногой, 5 подходов.'},
   d1_pendx: {id:'d1_pendx_l', name:'Присед-маятник', sets:S(4,12,15,null,'1'), note:'Убран 23.12 — заменён жимом ногами одной ногой.'},
   d5_te: {id:'d5_te_l', name:'Разгибания в тренажёре', sets:LASTF(S(3,10,15,45,'1')), note:'С 23.12 заменены разгибаниями одной рукой (старт 20 кг × 12).'},
+  d3_curl: {id:'d3_curl_l', name:'Сгибания ног сидя', sets:LASTF(S(4,10,15,91,'1')), note:'День 3 убран из программы 23.12.'},
+  d3_bulg: {id:'d3_bulg_l', name:'Болгарские выпады в Смите', sets:S(3,6,8,55,'1–2'), note:'День 3 убран из программы 23.12.'},
+  d3_hack: {id:'d3_hack', name:'Гакк-приседания', sets:LASTF(S(2,15,20,50,'1')), note:'День 3 убран из программы 23.12.'},
+  d3_calf: {id:'d3_calf', name:'Икры', sets:S(5,10,15,null,'0–1'), note:'День 3 убран из программы 23.12.'},
+  d3_lat: {id:'d3_lat', name:'Махи гантелей в стороны', sets:LASTF(S(3,12,15,11,'1')), note:'День 3 убран из программы 23.12.'},
 };
 // alt() takes the exercise number as `label` (its own `n` is the number of sets)
 const fixN = e => e.label ? (({label, ...r}) => ({...r, n: label}))(e) : e;
@@ -313,7 +318,7 @@ const linkKey = list => list.map(sl => sl + (links()[sl] ? '+' : '')).join(',');
 const layoutChanged = key => linkKey(layout()[key]) !== DEFAULT_LAYOUT[key].map(sl => sl + (DEFAULT_LINKS[sl] ? '+' : '')).join(',');
 function dayOf(slotOrBase){ const sl = /^d1_(hack|pend)$/.test(slotOrBase) ? MAIN_SLOT : slotOrBase; const L = layout(); for (const t of TABS) if (L[t.key].includes(sl)) return t.key; const x = typeof state !== 'undefined' && state.extra && state.extra[sl]; return DEFAULT_DAY_OF[sl] || (x && x.day) || '1'; } // a removed added exercise keeps its last day for its history
 function getDay(key, v, date){
-  const d = defaultDay(key, v), list = layout()[key];
+  const d = defaultDay(key, v), list = layout()[key] || []; // || []: убранный из программы день — для показа его прошлых тренировок
   let ex = list.map(sl => defOf(sl, v)).filter(Boolean).map(e => ({...e}));
   const dt = date || null;
   const rec = dt && typeof state !== 'undefined' && state.sessions ? state.sessions.find(x => x.date === dt && x.day === key) : null;
@@ -438,7 +443,8 @@ function suggest(){
   const latest = sameDay.length ? sameDay.sort((a,b) => +b.day - +a.day)[0] : past[0];
   const c = latest.cycle || 1;
   if (latest.date === state.date) return {cycle:c, tab:String(latest.day)};
-  const tab = +latest.day >= 5 ? '1' : String(+latest.day + 1);
+  const order = TABS.map(t => t.key), i = order.indexOf(String(latest.day));
+  const tab = i < 0 || i === order.length - 1 ? order[0] : order[i + 1];
   return {cycle: autoCycle(state.date, tab), tab};
 }
 // the microcycle of a new workout: this day was already done in microcycle N → this one is N + 1;
