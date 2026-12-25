@@ -14,7 +14,8 @@
     "quad": 1,
     "rdelt": 6,
     "tri": 11,
-    "back": 5
+    "back": 5,
+    "abs": 13
   },
   "sched": {
     "g:quad": {
