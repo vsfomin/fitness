@@ -475,7 +475,7 @@ function defaultDay(key, v){
   ].map(fixN)};
 }
 // exercises put into the program later: from that date on (an added one: its slot id carries the time it was added)
-const SINCE = {d1_lp: '2026-10-29', d2_ic: '2026-11-20', d2_abs: '2026-11-30', d5_abs: '2026-11-30', d1_lp1: '2026-12-23', d5_te1: '2026-12-23'};
+const SINCE = {d1_lp: '2026-10-29', d2_ic: '2026-11-20', d2_abs: '2026-11-30', d5_abs: '2026-11-30', d1_lp1: '2026-12-23', d5_te1: '2026-12-23', d2_db: '2026-12-26', d4_fr: '2026-12-26'};
 function sinceOf(sl){
   if (SINCE[sl]) return SINCE[sl];
   const x = typeof state !== 'undefined' && state.extra && state.extra[sl], t = /^u[0-9a-z]{9,}$/.test(sl) ? parseInt(sl.slice(1, -1), 36) : NaN;
