@@ -1,84 +1,74 @@
 {
-    "days": {
-        "1": [
-            "d1_curl",
-            "d1_lp1",
-            "d1_calf",
-            "umv2datqqi",
-            "d2_db",
-            "d4_fr"
-        ],
-        "2": [
-            "d2_pull",
-            "d2_incl",
-            "d2_ohc",
-            "d2_abs",
-            "d2_ic",
-            "d2_rf"
-        ],
-        "4": [
-            "d4_tbar",
-            "d2_flat",
-            "d4_row",
-            "d4_shrug",
-            "d4_dipbw",
-            "d4_push",
-            "d4_ham"
-        ],
-        "5": [
-            "d5_pull",
-            "d5_cl",
-            "d5_mach",
-            "d5_te1",
-            "d5_abs",
-            "d5_dm",
-            "d5_sc",
-            "d5_rf"
-        ]
+  "days": {
+    "1": [
+      "d1_curl",
+      "d1_lp1",
+      "d1_calf",
+      "umv2datqqi"
+    ],
+    "2": [
+      "d2_pull",
+      "d2_incl",
+      "d2_ohc",
+      "d2_abs",
+      "d2_ic",
+      "d2_rf",
+      "d2_db"
+    ],
+    "4": [
+      "d4_tbar",
+      "d2_flat",
+      "d4_row",
+      "d4_shrug",
+      "d4_dipbw",
+      "d4_push",
+      "d4_ham"
+    ],
+    "5": [
+      "d5_pull",
+      "d5_cl",
+      "d5_mach",
+      "d5_te1",
+      "d5_abs",
+      "d5_dm",
+      "d5_sc",
+      "d4_fr",
+      "d5_rf"
+    ]
+  },
+  "deloadOv": {
+    "d2_mach": false,
+    "d3_hack": false
+  },
+  "wStep": {
+    "d1_main": 5,
+    "d2_rf": 2,
+    "d2_sc": 2,
+    "d3_hack": 10,
+    "d4_push": 2.3,
+    "d5_cl": 2.3,
+    "d5_dm": 2,
+    "d5_rf": 2,
+    "d5_sc": 2,
+    "d2_ic": 2
+  },
+  "links": {
+    "d1_calf": true,
+    "d2_pull": true,
+    "d5_pull": true,
+    "d5_sc": true,
+    "d5_te": true
+  },
+  "extra": {
+    "umv2datqqi": {
+      "base": "lib:scurl1",
+      "day": "1"
     },
-    "deloadOv": {
-        "d2_mach": false,
-        "d3_hack": false
-    },
-    "wStep": {
-        "d1_main": 5,
-        "d2_rf": 2,
-        "d2_sc": 2,
-        "d3_hack": 10,
-        "d4_push": 2.3,
-        "d5_cl": 2.3,
-        "d5_dm": 2,
-        "d5_rf": 2,
-        "d5_sc": 2,
-        "d2_ic": 2
-    },
-    "links": {
-        "d1_calf": true,
-        "d2_pull": true,
-        "d5_pull": true,
-        "d5_sc": true,
-        "d5_te": true
-    },
-    "extra": {
-        "umv2datqqi": {
-            "base": "lib:scurl1",
-            "day": "1"
-        },
-        "umwrx1h0i4": {
-            "base": "d1_pendx",
-            "day": "2",
-            "off": true
-        }
-    },
-    "hidden": {
-        "d2_mach": true,
-        "d3_ext": true,
-        "d3_lat": true,
-        "d4_lat": true,
-        "d4_pov": true,
-        "d5_ur": true
+    "umwrx1h0i4": {
+      "base": "d1_pendx",
+      "day": "2",
+      "off": true
     }
-<<<<<<< HEAD
   },
   "hidden": {
     "d2_mach": true,
@@ -89,6 +79,3 @@
     "d5_ur": true
   }
 }
-=======
-}
->>>>>>> 70d8ac4 (Backup 2026-12-26 10:20:57 MSK)
