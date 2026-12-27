@@ -24,6 +24,7 @@
       "d4_shrug",
       "d4_dipbw",
       "d4_push",
+      "umy5rtptxf",
       "d4_ham"
     ],
     "5": [
@@ -87,6 +88,10 @@
       "base": "d3_hack",
       "day": "1",
       "off": true
+    },
+    "umy5rtptxf": {
+      "base": "lib:dbrow",
+      "day": "4"
     }
   },
   "hidden": {
